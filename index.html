@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ Tay Bé Yêu</title>
+<style>
+:root{--c1:#1e6fd9;--c2:#37a8f0;--bg:#eef3f9;--card:#fff;--ink:#1c2733;--mute:#66778a;--line:#dbe4ee;--stripe:#f4f8fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+.top{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.top h1{font-size:18px;margin:0;flex:1;white-space:nowrap}
+.clock{background:rgba(255,255,255,.18);border-radius:12px;padding:4px 12px;font-weight:700;font-variant-numeric:tabular-nums}
+.sw{display:flex;gap:6px}
+.sw i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+.tabs{display:flex;gap:6px;padding:10px 12px 0;overflow-x:auto}
+.tabs button{border:0;background:var(--card);color:var(--mute);padding:9px 14px;border-radius:12px 12px 0 0;font:600 14px inherit;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}
+main{padding:14px 12px;max-width:1100px;margin:0 auto}
+.page{display:none}.page.on{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.cat{position:relative;overflow:hidden;border-radius:16px;padding:16px;color:#fff;min-height:104px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.cat b{display:block;font-size:17px;font-weight:800;line-height:1.2}
+.cat span{font-size:13px;opacity:.9}
+.cat em{position:absolute;right:-6px;bottom:-14px;font-size:68px;opacity:.28;font-style:normal}
+.g1{background:linear-gradient(135deg,#ff7a59,#ff3d77)}
+.g2{background:linear-gradient(135deg,#6a5cff,#35b6ff)}
+.g3{background:linear-gradient(135deg,#12b886,#7bd957)}
+.g4{background:linear-gradient(135deg,#f59f00,#ff6b3d)}
+.g5{background:linear-gradient(135deg,#a855f7,#ec4899)}
+.g6{background:linear-gradient(135deg,#0ea5a4,#2563eb)}
+.box{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(30,60,100,.07);margin-bottom:14px}
+.box h2{margin:0 0 10px;font-size:17px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+select,input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+input.note{flex:1;min-width:140px}
+.btn{border:0;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));padding:9px 16px;border-radius:10px;font:700 14px inherit;cursor:pointer}
+.btn.ghost{background:#e6edf5;color:var(--mute)}
+.wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;text-align:left;padding:10px 10px;font-weight:700;white-space:nowrap}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:var(--stripe)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+.p-sua{background:#2f80ed}.p-ngu{background:#7c5cff}.p-bim{background:#f59f00}.p-an{background:#12b886}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sum div{flex:1;min-width:110px;background:var(--stripe);border:1px solid var(--line);border-radius:12px;padding:10px}
+.sum b{display:block;font-size:22px;color:var(--c1)}
+.sum small{color:var(--mute)}
+.warn{font-size:13px;color:var(--mute);margin-top:8px}
+.x{color:#d64545;cursor:pointer;font-weight:700;border:0;background:none;font-size:16px}
+.ov{position:fixed;inset:0;z-index:50;display:none;cursor:pointer}
+.ov span{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:16px;color:#999;font-size:28px}
+.wc{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.wc div{background:var(--stripe);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.wc b{display:block;font-size:17px}.wc small{color:var(--mute)}
+.mini{border:0;background:#e6edf5;border-radius:8px;padding:4px 8px;cursor:pointer;font-size:14px}
+.noise{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.noise .cat{min-height:84px}
+.noise .cat.on{outline:3px solid #fff;box-shadow:0 0 0 3px var(--c1)}
+ul.l{margin:0;padding-left:20px}ul.l li{margin-bottom:4px}
+.prog{height:10px;background:#e6edf5;border-radius:99px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c2))}
+@media(max-width:520px){td,th{padding:8px 6px;font-size:13px}.top h1{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>🍼 Sổ Tay Bé Yêu</h1>
+  <div class="clock" id="clock">--:--</div>
+  <div class="sw" id="sw"></div>
+</div>
+<div class="tabs" id="tabs"></div>
+
+<main>
+<section class="page on" data-t="Trang chủ">
+  <div class="sum" id="sumHome"></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="page" data-t="Ghi cữ">
+  <div class="box">
+    <h2>Ghi nhanh</h2>
+    <div class="row">
+      <select id="lt"><option value="sua">Sữa</option><option value="ngu">Ngủ</option><option value="bim">Thay bỉm</option><option value="an">Ăn dặm</option></select>
+      <input type="time" id="lh">
+      <input type="number" id="lq" placeholder="ml / phút" min="0" style="width:110px">
+      <input class="note" id="ln" placeholder="Ghi chú">
+      <button class="btn" onclick="addLog()">+ Thêm</button>
+    </div>
+    <div class="wrap"><table>
+      <thead><tr><th>Giờ</th><th>Loại</th><th>Số lượng</th><th>Ghi chú</th><th></th></tr></thead>
+      <tbody id="logb"></tbody>
+    </table></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" onclick="clearLog()">Xoá toàn bộ</button><span class="warn">Dữ liệu lưu ngay trong trình duyệt này.</span></div>
+  </div>
+</section>
+
+<section class="page" data-t="Lịch E.A.S.Y.">
+  <div class="box">
+    <h2>Tính lịch theo giờ bé thức dậy</h2>
+    <div class="row">
+      <select id="ea"><option value="1">0–3 tháng (thức 1 giờ)</option><option value="2" selected>4–6 tháng (thức 2 giờ)</option><option value="3">7–12 tháng (thức 3 giờ)</option></select>
+      <input type="time" id="ew" value="06:30">
+      <button class="btn" onclick="calcEasy()">Tính lịch</button>
+    </div>
+    <div class="wrap"><table>
+      <thead><tr><th>Chu kỳ</th><th>Ăn</th><th>Chơi</th><th>Ngủ</th></tr></thead>
+      <tbody id="eb"></tbody>
+    </table></div>
+    <div class="warn">Lịch chỉ mang tính tham khảo, hãy điều chỉnh theo nhu cầu thực tế của bé.</div>
+  </div>
+</section>
+
+<section class="page" data-t="Theo tháng tuổi">
+  <div class="box">
+    <h2>Nhịp ăn – ngủ tham khảo</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Tuổi</th><th>Cữ sữa / ăn</th><th>Cửa sổ thức</th><th>Tổng giấc ngủ</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill p-sua">0–3 tháng</span></td><td>8–12 cữ/ngày</td><td>45–60 phút</td><td>14–17 giờ</td></tr>
+        <tr><td><span class="pill p-sua">4–6 tháng</span></td><td>6–8 cữ/ngày</td><td>1,5–2,5 giờ</td><td>12–15 giờ</td></tr>
+        <tr><td><span class="pill p-an">7–9 tháng</span></td><td>4–5 cữ sữa + ăn dặm</td><td>2,5–3 giờ</td><td>12–14 giờ</td></tr>
+        <tr><td><span class="pill p-an">10–12 tháng</span></td><td>3–4 cữ sữa + 3 bữa dặm</td><td>3–3,5 giờ</td><td>12–14 giờ</td></tr>
+        <tr><td><span class="pill p-ngu">13–24 tháng</span></td><td>2–3 cữ sữa + 3 bữa chính</td><td>4–6 giờ</td><td>11–14 giờ</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="page" data-t="Bé khóc">
+  <div class="box">
+    <h2>Gợi ý kiểm tra khi bé khóc</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Âm thanh</th><th>Quan sát</th><th>Nên kiểm tra</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill p-sua">Neh</span></td><td>Mút, chép miệng</td><td>Đói, giờ cữ sữa</td></tr>
+        <tr><td><span class="pill p-ngu">Owh</span></td><td>Ngáp, dụi mắt</td><td>Buồn ngủ</td></tr>
+        <tr><td><span class="pill p-an">Eh</span></td><td>Ưỡn lưng khi bú</td><td>Vỗ ợ hơi</td></tr>
+        <tr><td><span class="pill p-bim">Eairh</span></td><td>Gồng rặn, co gối</td><td>Đầy hơi vùng bụng</td></tr>
+        <tr><td><span class="pill p-sua">Heh</span></td><td>Vặn người, cựa quậy</td><td>Bỉm ướt, nóng/lạnh, áo cấn</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="box"><h2>Bé lớn hơn khóc vì…</h2><div id="cry2"></div></div>
+  <div class="box"><h2>⚠ Cảnh báo đỏ: đưa bé đi khám ngay</h2><ul class="l" id="red"></ul></div>
+</section>
+
+<section class="page" data-t="Sữa & ăn dặm">
+  <div class="box"><h2>Ước tính cữ sữa theo cân nặng</h2>
+    <div class="row"><input type="number" id="mw" placeholder="Cân nặng (kg)" step="0.1" min="2" style="width:150px"><select id="mf"><option>8</option><option>7</option><option selected>6</option><option>5</option><option>4</option></select><span>cữ/ngày</span><button class="btn" onclick="calcMilk()">Tính</button></div>
+    <div class="sum" id="mres"></div>
+    <div class="warn">Mức tham khảo khoảng 120–150 ml/kg/ngày, áp dụng chủ yếu cho bé dưới 6 tháng bú sữa công thức hoặc sữa vắt. Từ 6 tháng bé ăn dặm nên lượng sữa giảm dần; hãy theo dấu hiệu đói – no của bé và hỏi bác sĩ nhi.</div></div>
+  <div class="box"><h2>Lộ trình tăng độ thô</h2><div id="tex"></div></div>
+  <div class="box"><h2>So sánh 3 cách ăn dặm</h2><div id="mth"></div></div>
+  <div class="box"><h2>Món gợi ý theo giai đoạn</h2><div id="foods"></div></div>
+  <div class="box"><h2>6 nhóm thực phẩm cần tránh</h2><ul class="l" id="avoid"></ul></div>
+</section>
+
+<section class="page" data-t="Ồn trắng">
+  <div class="box"><h2>Âm thanh ru ngủ</h2>
+    <div class="noise" id="nz"></div>
+    <div class="row" style="margin-top:12px"><label>Âm lượng <input type="range" id="vol" min="5" max="100" value="40" oninput="setVol()"></label>
+      <select id="tm"><option value="15">Tắt sau 15 phút</option><option value="30" selected>Tắt sau 30 phút</option><option value="60">Tắt sau 60 phút</option><option value="0">Không hẹn giờ</option></select>
+      <button class="btn ghost" onclick="stopN()">⏹ Dừng</button></div>
+    <div class="warn">Đặt thiết bị xa tai bé và để âm lượng nhỏ vừa đủ.</div></div>
+</section>
+
+<section class="page" data-t="Trò chơi">
+  <div class="box"><h2>Trò chơi theo tháng tuổi</h2>
+    <div class="row"><select id="ga" onchange="showG()"></select><button class="btn" onclick="openSl()">▶ Thẻ Đen – Trắng – Đỏ</button></div>
+    <div id="gl"></div></div>
+</section>
+
+<section class="page" data-t="Mốc phát triển">
+  <div class="box"><h2>Cột mốc tham khảo</h2>
+    <div class="prog"><i id="msb"></i></div><div class="warn" id="mst" style="margin:0 0 10px"></div>
+    <div class="wrap"><table><thead><tr><th>✓</th><th>Tuổi</th><th>Mốc</th></tr></thead><tbody id="msl"></tbody></table></div>
+    <div class="warn">Mỗi bé phát triển nhịp riêng. Nếu lo lắng về chậm mốc, hãy hỏi bác sĩ nhi.</div></div>
+</section>
+
+<section class="page" data-t="Song ngữ">
+  <div class="box"><h2>Thẻ từ Anh – Việt</h2><div class="warn" style="margin:0 0 10px">Bấm 🇻🇳 hoặc 🇺🇸 để nghe giọng đọc của trình duyệt.</div><div class="wc" id="wc"></div></div>
+  <div class="box"><h2>Câu nói với bé khi chăm sóc</h2><div id="ph"></div></div>
+</section>
+
+<section class="page" data-t="Sách & Wonder Weeks">
+  <div class="box"><h2>Ghi chú các ý chính khi nuôi con</h2><div id="bk"></div><div class="warn">Tóm lược ngắn theo cách hiểu riêng, không thay cho sách gốc.</div></div>
+  <div class="box"><h2>Các bước nhảy vọt (Wonder Weeks)</h2>
+    <div class="row"><label>Ngày dự sinh <input type="date" id="wdue"></label><button class="btn" onclick="calcWW()">Tính mốc</button></div>
+    <div id="wwr"></div><div class="warn">Mốc tính từ ngày dự sinh; thời gian quấy khóc mỗi bé một khác.</div></div>
+</section>
+
+<section class="page" data-t="Massage">
+  <div class="box"><h2>Massage nhẹ cho bé</h2><div id="ms"></div><div class="warn">Massage khi bé tỉnh táo, không quá no hoặc quá đói, tay ấm, lực nhẹ. Dừng nếu bé khó chịu; ngưng và hỏi bác sĩ nếu bé đang sốt hoặc có vấn đề về da.</div></div>
+</section>
+
+<section class="page" data-t="Nhắc giờ">
+  <div class="box"><h2>Nhắc cữ sữa, giấc ngủ</h2>
+    <div class="row"><input type="time" id="rt"><input class="note" id="rl" placeholder="Nội dung (vd: Cữ sữa)"><select id="rb"><option value="0">Đúng giờ</option><option value="5">Trước 5 phút</option><option value="10">Trước 10 phút</option><option value="15">Trước 15 phút</option></select><button class="btn" onclick="addR()">+ Thêm</button></div>
+    <div class="wrap"><table><thead><tr><th>Giờ</th><th>Nội dung</th><th>Nhắc</th><th></th></tr></thead><tbody id="rl2"></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" onclick="askN()">🔔 Cho phép thông báo</button></div>
+    <div class="warn">Nhắc bằng chuông và thông báo khi trang này đang mở. Nhắc qua Zalo/Telegram hay nối máy cả nhà cần máy chủ riêng nên chưa có.</div></div>
+</section>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var tabsEl=$("tabs"),pages=document.querySelectorAll(".page");
+var cardDef=[["Ghi cữ","Sữa, ngủ, bỉm 1 chạm","🍼","g2"],["Lịch E.A.S.Y.","Tự tính lịch ăn – chơi – ngủ","⏰","g1"],["Sữa & ăn dặm","Cữ sữa, độ thô, món gợi ý","🥣","g3"],["Ồn trắng","6 âm thanh ru ngủ, hẹn giờ","🌙","g5"],["Trò chơi","Theo tháng tuổi + thẻ đen trắng đỏ","🧸","g4"],["Mốc phát triển","Tích cột mốc của bé","📈","g6"],["Song ngữ","Thẻ từ Anh – Việt, giọng đọc","🔤","g2"],["Bé khóc","Gợi ý quan sát + cảnh báo đỏ","👶","g1"],["Sách & Wonder Weeks","Ý chính và mốc quấy khóc","📖","g5"],["Massage","6 bài massage nhẹ","💆","g3"],["Nhắc giờ","Chuông nhắc cữ sữa, giấc ngủ","🔔","g4"],["Theo tháng tuổi","Bảng nhịp tham khảo","📅","g6"]];
+function go(name){
+  pages.forEach(function(p){p.classList.toggle("on",p.dataset.t===name)});
+  Array.prototype.forEach.call(tabsEl.children,function(b){b.classList.toggle("on",b.textContent===name)});
+  window.scrollTo(0,0);
+}
+pages.forEach(function(p){var b=document.createElement("button");b.textContent=p.dataset.t;b.onclick=function(){go(p.dataset.t)};tabsEl.appendChild(b)});
+cardDef.forEach(function(c){var d=document.createElement("div");d.className="cat "+c[3];d.innerHTML="<b>"+c[0]+"</b><span>"+c[1]+"</span><em>"+c[2]+"</em>";d.onclick=function(){go(c[0])};$("cards").appendChild(d)});
+go("Trang chủ");
+
+/* clock */
+function tick(){var d=new Date();$("clock").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+tick();setInterval(tick,20000);
+
+/* themes */
+var themes=[["#1e6fd9","#37a8f0"],["#12a37f","#5ccf8a"],["#e0457b","#ff8a65"],["#7c5cff","#b07cff"],["#334155","#64748b"]];
+function setTheme(i){document.documentElement.style.setProperty("--c1",themes[i][0]);document.documentElement.style.setProperty("--c2",themes[i][1]);try{localStorage.setItem("sty-theme",i)}catch(e){}}
+themes.forEach(function(t,i){var s=document.createElement("i");s.style.background="linear-gradient(135deg,"+t[0]+","+t[1]+")";s.onclick=function(){setTheme(i)};$("sw").appendChild(s)});
+try{var ti=localStorage.getItem("sty-theme");if(ti!==null)setTheme(+ti)}catch(e){}
+
+/* log */
+var log=[];
+try{log=JSON.parse(localStorage.getItem("sty-log")||"[]")}catch(e){}
+var names={sua:"Sữa",ngu:"Ngủ",bim:"Thay bỉm",an:"Ăn dặm"};
+function save(){try{localStorage.setItem("sty-log",JSON.stringify(log))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+  var b=$("logb");b.innerHTML="";
+  log.slice().sort(function(a,c){return c.h.localeCompare(a.h)}).forEach(function(r){
+    var i=log.indexOf(r),tr=document.createElement("tr");
+    tr.innerHTML="<td><b>"+esc(r.h)+"</b></td><td><span class='pill p-"+r.t+"'>"+names[r.t]+"</span></td><td>"+esc(r.q||"")+"</td><td>"+esc(r.n||"")+"</td><td><button class='x' title='Xoá' onclick='del("+i+")'>×</button></td>";
+    b.appendChild(tr);
+  });
+  var c={sua:0,ngu:0,bim:0,an:0};log.forEach(function(r){c[r.t]++});
+  $("sumHome").innerHTML=["sua","ngu","bim","an"].map(function(k){return "<div><b>"+c[k]+"</b><small>"+names[k]+"</small></div>"}).join("");
+}
+function addLog(){
+  var h=$("lh").value;if(!h){var d=new Date();h=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+  log.push({t:$("lt").value,h:h,q:$("lq").value,n:$("ln").value});save();render();$("lq").value="";$("ln").value="";
+}
+function del(i){log.splice(i,1);save();render()}
+function clearLog(){if(confirm("Xoá toàn bộ nhật ký?")){log=[];save();render()}}
+render();
+
+/* easy */
+function fmt(m){m=((m%1440)+1440)%1440;return("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
+function calcEasy(){
+  var v=$("ew").value.split(":"),t=+v[0]*60+ +v[1],aw=+$("ea").value*60,eat=30,sleep=90,b=$("eb");b.innerHTML="";
+  var n=$("ea").value==="1"?5:$("ea").value==="2"?4:3;
+  for(var i=1;i<=n;i++){
+    var a=t,p=a+eat,s=p+Math.max(aw-eat,15),e=s+sleep;
+    b.insertAdjacentHTML("beforeend","<tr><td><b>"+i+"</b></td><td>"+fmt(a)+"</td><td>"+fmt(p)+"</td><td>"+fmt(s)+" → "+fmt(e)+"</td></tr>");
+    t=e;
+  }
+}
+calcEasy();
+
+/* helpers */
+function T(id,h,r){$(id).innerHTML="<div class='wrap'><table><thead><tr>"+h.map(function(x){return"<th>"+x+"</th>"}).join("")+"</tr></thead><tbody>"+r.map(function(x){return"<tr>"+x.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table></div>"}
+function LI(id,a){$(id).innerHTML=a.map(function(x){return"<li>"+x+"</li>"}).join("")}
+function S(v,l){return"<div><b>"+v+"</b><small>"+l+"</small></div>"}
+
+/* cry */
+T("cry2",["Tình huống","Gợi ý kiểm tra"],[["Mọc răng","Chảy dãi, gặm tay, nướu sưng; thử gặm đồ lạnh sạch"],["Sợ người lạ / lo xa mẹ","Khóc khi mẹ rời đi; ôm, trò chuyện và rời đi dần"],["Quá mệt, quá kích thích","Dụi mắt, quấy; đưa vào chỗ yên tĩnh, tối hơn"],["Khó chịu trong người","Nóng, đầy hơi, táo bón; kiểm tra nhiệt độ và bụng"],["Chán hoặc cần được chú ý","Hết quấy khi được bế, chơi cùng"]]);
+LI("red",["Dưới 3 tháng tuổi mà sốt từ 38°C","Li bì, khó đánh thức, bỏ bú","Khó thở, thở rút lõm ngực, môi tím","Khóc thét liên tục không dỗ được, thóp phồng","Nôn vọt, nôn xanh hoặc có máu, phân có máu","Co giật, mất nước (ít tè, khô môi, mắt trũng)"]);
+
+/* milk & ăn dặm */
+function calcMilk(){var w=+$("mw").value,f=+$("mf").value;if(!w)return;var a=Math.round(w*120),b=Math.round(w*150),r=function(x){return Math.round(x/f/5)*5};$("mres").innerHTML=S(a+"–"+b+" ml","Tổng/ngày")+S(r(a)+"–"+r(b)+" ml","Mỗi cữ")+S(f,"Số cữ")}
+T("tex",["Tuổi","Độ thô","Gợi ý"],[["Khoảng 6 tháng","Cháo tỉ lệ 1:10, xay mịn","Mỗi lần thử 1 thực phẩm mới, đợi 2–3 ngày"],["7–8 tháng","Cháo 1:7, nghiền thô","Thêm thịt, cá, lòng đỏ trứng chín kỹ"],["9–10 tháng","Cháo 1:5, hạt nhỏ mềm","Thức ăn mềm cắt nhỏ, tập cầm nắm"],["11 tháng trở lên","Cơm nát","Dần chuyển sang bữa ăn gia đình, ít gia vị"]]);
+T("mth",["Cách","Đặc điểm","Lưu ý"],[["Kiểu Nhật","Chia giai đoạn rõ, thức ăn mịn, nêm rất nhạt","Cần chuẩn bị nhiều, dễ theo dõi dị ứng"],["Tự chỉ huy (BLW)","Bé tự cầm thức ăn dạng thanh mềm","Cần giám sát chặt, phân biệt nghẹn với ọe"],["3 trong 1","Kết hợp xay, nghiền và cầm nắm","Linh hoạt, hợp nhiều gia đình"]]);
+T("foods",["Giai đoạn","Gợi ý"],[["6–7 tháng","Cháo loãng với bí đỏ, cà rốt, khoai lang, bông cải xanh; thịt gà, thịt heo nạc, cá nạc xay nhuyễn"],["7–8 tháng","Cháo với tôm cá đã bỏ xương, đậu hũ, lòng đỏ trứng chín kỹ, rau lá xanh nghiền"],["9–10 tháng","Cháo hạt nhỏ với thịt bằm, cá hồi, gan gà (ít), yến mạch, bơ, chuối nghiền"],["11–12 tháng","Cơm nát, súp, trứng chín, thịt viên mềm, trái cây thái nhỏ mềm"],["Trên 12 tháng","Bữa ăn gia đình nấu mềm, cắt nhỏ, ít muối đường"]]);
+LI("avoid",["Mật ong (dưới 12 tháng, nguy cơ ngộ độc botulinum)","Hạt nguyên, nho nguyên, kẹo cứng, bỏng ngô (dễ nghẹn)","Muối, đường, nước mắm, bột ngọt nêm nhiều","Sữa bò thay sữa chính khi chưa đủ 12 tháng","Trứng, hải sản, thịt sống hoặc chưa chín kỹ; cá lớn nhiều thuỷ ngân","Nước ngọt, nước trái cây đóng hộp, trà"]);
+
+/* white noise */
+var AC,nodes=[],mg,hb,tt,cur=null,nm=[["Ồn trắng","white","g2","🌫"],["Ồn nâu (trầm)","brown","g6","🌊"],["Mưa rơi","rain","g3","🌧"],["Suỵt – shush","shh","g5","🤫"],["Nhịp tim bụng mẹ","heart","g1","💓"],["Sóng biển","wave","g4","🏖"]];
+nm.forEach(function(m,i){var d=document.createElement("div");d.className="cat "+m[2];d.id="n"+i;d.innerHTML="<b>"+m[0]+"</b><em>"+m[3]+"</em>";d.onclick=function(){playN(i)};$("nz").appendChild(d)});
+function nb(type){var n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0),l=0;for(var i=0;i<n;i++){var w=Math.random()*2-1;if(type==="brown"){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w*.5}return b}
+function stopN(){nodes.forEach(function(n){try{n.stop()}catch(e){}try{n.disconnect()}catch(e){}});nodes=[];clearInterval(hb);clearTimeout(tt);cur=null;nm.forEach(function(m,i){$("n"+i).classList.remove("on")})}
+function setVol(){if(mg)mg.gain.value=$("vol").value/100}
+function lfo(f,depth,target){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=depth;o.connect(g);g.connect(target);o.start();nodes.push(o)}
+function playN(i){
+  stopN();AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+  mg=AC.createGain();mg.gain.value=$("vol").value/100;mg.connect(AC.destination);var k=nm[i][1];
+  if(k==="heart"){var th=function(t){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=55;g.gain.setValueAtTime(0,AC.currentTime+t);g.gain.linearRampToValueAtTime(1,AC.currentTime+t+.04);g.gain.linearRampToValueAtTime(0,AC.currentTime+t+.2);o.connect(g);g.connect(mg);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.25)};var bt=function(){th(0);th(.3)};bt();hb=setInterval(bt,850)}
+  else{
+    var s=AC.createBufferSource();s.buffer=nb(k==="brown"||k==="wave"?"brown":"white");s.loop=true;var last=s,f;
+    if(k==="rain"){f=AC.createBiquadFilter();f.type="highpass";f.frequency.value=900;last.connect(f);last=f;var f2=AC.createBiquadFilter();f2.type="lowpass";f2.frequency.value=9000;last.connect(f2);last=f2}
+    if(k==="shh"){f=AC.createBiquadFilter();f.type="bandpass";f.frequency.value=3500;f.Q.value=.8;last.connect(f);last=f;var a=AC.createGain();a.gain.value=.55;last.connect(a);last=a;lfo(.8,.45,a.gain)}
+    if(k==="wave"){var a2=AC.createGain();a2.gain.value=.6;last.connect(a2);last=a2;lfo(.11,.4,a2.gain)}
+    last.connect(mg);s.start();nodes.push(s)}
+  cur=i;$("n"+i).classList.add("on");var m=+$("tm").value;if(m)tt=setTimeout(function(){if(mg){mg.gain.linearRampToValueAtTime(0,AC.currentTime+3)}setTimeout(stopN,3200)},m*60000);
+}
+
+/* games */
+var G={"0–3 tháng":[["Tummy time","Cho bé nằm sấp vài phút khi tỉnh, có người trông, 2–3 lần/ngày"],["Nhìn thẻ tương phản","Đưa thẻ đen–trắng cách mặt bé khoảng 20–30 cm"],["Nói chuyện, hát ru","Nhìn mắt bé, nói chậm, giọng cao nhẹ, chờ bé phản hồi"],["Theo dõi vật","Di chuyển đồ chơi màu sắc chậm từ trái sang phải"]],
+"4–6 tháng":[["Lúc lắc","Đưa lục lạc vào tay bé để bé nắm và lắc"],["Lật người","Đặt đồ chơi bên cạnh để bé xoay người với tới"],["Ú oà","Che mặt rồi bất ngờ hiện ra, cười với bé"],["Soi gương","Cho bé nhìn mặt mình trong gương an toàn"]],
+"7–9 tháng":[["Tập ngồi, bò","Đặt đồ chơi ngoài tầm với để bé bò tới"],["Chuyền đồ","Cho bé chuyền khối nhỏ từ tay này sang tay kia"],["Vỗ tay, vẫy tay","Làm mẫu rồi giúp bé vỗ tay, chào tạm biệt"],["Tìm đồ giấu","Giấu đồ dưới khăn, để bé kéo ra"]],
+"10–12 tháng":[["Bốc nhón","Cho bé nhón mẩu thức ăn mềm hoặc hạt xốp, có người trông"],["Thả vào hộp","Thả khối vào hộp rồi đổ ra"],["Vịn đứng, đi men","Đặt đồ chơi trên ghế thấp để bé vịn đi"],["Chỉ tay gọi tên","Chỉ vào đồ vật và gọi tên"]],
+"13–18 tháng":[["Xếp tháp","Xếp 2–3 khối chồng lên nhau"],["Đẩy xe","Cho bé đẩy xe tập đi hoặc thùng nhẹ"],["Vẽ nguệch ngoạc","Cho bé cầm bút sáp to vẽ trên giấy lớn"],["Đọc sách tranh","Chỉ hình, gọi tên, bắt chước tiếng con vật"]],
+"19–24 tháng":[["Xếp tháp cao","Xếp 4–6 khối, rồi đổ và cùng đếm"],["Đồ chơi giả vờ","Cho búp bê ăn, ru ngủ, nấu ăn giả vờ"],["Nhảy theo nhạc","Bật nhạc nhịp nhanh, cùng nhún nhảy"],["Phân loại","Phân màu hoặc hình dạng đơn giản"]]};
+Object.keys(G).forEach(function(k){var o=document.createElement("option");o.textContent=k;$("ga").appendChild(o)});
+function showG(){T("gl",["Trò chơi","Cách chơi"],G[$("ga").value].map(function(r){return["<b>"+r[0]+"</b>",r[1]]}))}showG();
+var SP=["repeating-linear-gradient(90deg,#000 0 40px,#fff 40px 80px)","conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/140px 140px","repeating-radial-gradient(circle at 50% 50%,#000 0 30px,#fff 30px 60px)","repeating-linear-gradient(45deg,#000 0 40px,#d00 40px 80px)","radial-gradient(circle,#d00 0 32%,#fff 33%)","conic-gradient(#000 0 25%,#d00 0 50%,#fff 0 75%,#000 0)"],si=0;
+var ov=document.createElement("div");ov.className="ov";ov.innerHTML="<span>✕</span>";document.body.appendChild(ov);
+ov.onclick=function(e){if(e.target.tagName==="SPAN"){ov.style.display="none";return}si=(si+1)%SP.length;ov.style.background=SP[si]};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")ov.style.display="none"});
+function openSl(){si=0;ov.style.background=SP[0];ov.style.display="block"}
+
+/* milestones */
+var M=[["1 tháng","Nhìn theo mặt người gần"],["1 tháng","Giật mình, đáp lại tiếng động lớn"],["2 tháng","Mỉm cười đáp lại"],["2 tháng","Ngẩng đầu khi nằm sấp"],["4 tháng","Cười thành tiếng, gừ gừ"],["4 tháng","Giữ đầu vững"],["6 tháng","Lật từ sấp sang ngửa"],["6 tháng","Với và nắm đồ chơi"],["9 tháng","Ngồi vững không cần đỡ"],["9 tháng","Bò hoặc trườn di chuyển"],["12 tháng","Vịn đứng, đi men"],["12 tháng","Gọi mẹ, bố, vẫy tay"],["15 tháng","Đi vững vài bước"],["15 tháng","Chỉ tay để đòi"],["18 tháng","Nói được vài từ đơn"],["18 tháng","Tự cầm thìa xúc ăn"],["24 tháng","Nói cụm 2 từ"],["24 tháng","Chạy, leo bậc thấp"]];
+var ms={};try{ms=JSON.parse(localStorage.getItem("sty-ms")||"{}")}catch(e){}
+function msR(){var n=0;$("msl").innerHTML=M.map(function(r,i){if(ms[i])n++;return"<tr><td><input type='checkbox' "+(ms[i]?"checked":"")+" onchange='msT("+i+")'></td><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>"}).join("");$("msb").style.width=n*100/M.length+"%";$("mst").textContent="Đã tích "+n+"/"+M.length+" mốc"}
+function msT(i){ms[i]=!ms[i];try{localStorage.setItem("sty-ms",JSON.stringify(ms))}catch(e){}msR()}msR();
+
+/* song ngữ */
+var W=[["mẹ","mom"],["bố","dad"],["bà","grandma"],["ông","grandpa"],["sữa","milk"],["nước","water"],["cơm","rice"],["chuối","banana"],["táo","apple"],["con chó","dog"],["con mèo","cat"],["con gà","chicken"],["quả bóng","ball"],["sách","book"],["xe hơi","car"],["giày","shoes"],["mũ","hat"],["mắt","eyes"],["mũi","nose"],["miệng","mouth"],["bàn tay","hand"],["bàn chân","foot"],["ngủ","sleep"],["tắm","bath"]];
+$("wc").innerHTML=W.map(function(w,i){return"<div><b>"+w[0]+"</b><small>"+w[1]+"</small><br><button class='mini' onclick='sayW("+i+",0)'>🇻🇳</button> <button class='mini' onclick='sayW("+i+",1)'>🇺🇸</button></div>"}).join("");
+var P=[["Đến giờ tắm rồi!","Bath time!"],["Mẹ thay bỉm cho con nhé","Let's change your diaper"],["Con đói rồi phải không?","Are you hungry?"],["Ai đây nè?","Who is that?"],["Con ngoan, ngủ ngon nhé","Sweet dreams"],["Mẹ yêu con","I love you"],["Một, hai, ba","One, two, three"],["Hết rồi!","All gone!"]];
+T("ph",["Tiếng Việt","English",""],P.map(function(p,i){return[p[0],p[1],"<button class='mini' onclick='sayP("+i+",0)'>🇻🇳</button> <button class='mini' onclick='sayP("+i+",1)'>🇺🇸</button>"]}));
+function say(t,l){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function sayW(i,e){say(W[i][e],e?"en-US":"vi-VN")}function sayP(i,e){say(P[i][e],e?"en-US":"vi-VN")}
+
+/* sách & wonder weeks */
+T("bk",["Ý","Nội dung"],[["E.A.S.Y.","Chu kỳ Ăn – Chơi – Ngủ – Thời gian của mẹ, giúp bé có nhịp ngày đều"],["S.L.O.W.","Dừng lại, Lắng nghe, Quan sát, rồi hiểu điều bé muốn nói trước khi phản ứng"],["Bế lên – đặt xuống","Khi bé khó ngủ, bế dỗ rồi đặt xuống ngay khi bé bình tĩnh để bé học tự ngủ"],["Suỵt – vỗ","Vừa suỵt nhẹ vừa vỗ để trấn an bé"],["Nhật ký","Ghi giờ ăn, ngủ để nhận ra quy luật của bé"],["Tính khí","Bé có thể hợp với các nhóm: dễ chịu, sách vở, nhạy cảm, hiếu động, hay cáu; hãy điều chỉnh theo bé"]]);
+function calcWW(){var v=$("wdue").value;if(!v)return;var d=new Date(v+"T00:00:00"),now=new Date(),rows=[5,8,12,19,26,37,46,55,64,75].map(function(w,i){var s=new Date(d.getTime()+w*7*864e5),diff=Math.round((s-now)/864e5),st=diff<-7?"<span class='pill p-sua'>Đã qua</span>":diff<=7?"<span class='pill p-bim'>Đang tới</span>":"<span class='pill p-an'>Sắp tới</span>";return[i+1,"Tuần "+w,s.toLocaleDateString("vi-VN"),st]});T("wwr",["Bước","Mốc","Khoảng ngày","Trạng thái"],rows)}
+
+/* massage */
+T("ms",["Bài","Các bước"],[["Bụng I–L–U","Vuốt nhẹ chữ I bên trái bé, rồi L, rồi U ngược chiều kim đồng hồ; giúp đỡ đầy hơi, táo bón"],["Chân","Nắm bắp chân, vuốt nhẹ từ đùi đến cổ chân, xoa nhẹ lòng bàn chân"],["Ngực hình trái tim","Hai tay vuốt từ giữa ngực ra hai bên theo hình trái tim"],["Tay","Vuốt từ vai xuống cổ tay, xoa nhẹ từng ngón"],["Mặt","Vuốt từ giữa trán ra hai bên, xoa nhẹ sống mũi và má"],["Lưng (nằm sấp)","Vuốt dọc hai bên cột sống từ vai xuống mông, không ấn vào cột sống"]]);
+
+/* nhắc giờ */
+var R=[],fired={};try{R=JSON.parse(localStorage.getItem("sty-r")||"[]")}catch(e){}
+function saveR(){try{localStorage.setItem("sty-r",JSON.stringify(R))}catch(e){}}
+function renR(){$("rl2").innerHTML=R.map(function(r,i){return"<tr><td><b>"+r.t+"</b></td><td>"+esc(r.l||"Nhắc")+"</td><td>"+(+r.b?"Trước "+r.b+"p":"Đúng giờ")+"</td><td><button class='x' onclick='delR("+i+")'>×</button></td></tr>"}).join("")}
+function addR(){if(!$("rt").value)return;R.push({t:$("rt").value,l:$("rl").value,b:$("rb").value});saveR();renR();$("rl").value=""}
+function delR(i){R.splice(i,1);saveR();renR()}
+function askN(){try{Notification.requestPermission()}catch(e){}}
+function beep(){try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.3;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.6)}catch(e){}}
+setInterval(function(){var d=new Date(),k=d.toDateString(),nowm=d.getHours()*60+d.getMinutes();R.forEach(function(r,i){var p=r.t.split(":"),tm=+p[0]*60+ +p[1]-(+r.b);if(tm===nowm&&!fired[k+i+r.t]){fired[k+i+r.t]=1;beep();var msg=(r.l||"Nhắc")+" ("+r.t+")";try{if(Notification.permission==="granted")new Notification("Sổ Tay Bé Yêu",{body:msg})}catch(e){}try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}})},15000);
+renR();
+</script>
+</body>
+</html>
